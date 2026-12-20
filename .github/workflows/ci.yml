@@ -1,4 +1,4 @@
-name: CI - AI-Assisted Playwright
+name: CI - Playwright MCP
 
 on:
   pull_request:
