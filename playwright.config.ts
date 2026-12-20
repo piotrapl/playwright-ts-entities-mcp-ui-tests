@@ -8,7 +8,7 @@ export default defineConfig({
   use: {
     baseURL: "https://wyszukiwarkaregon.stat.gov.pl/appBIR/index.aspx",
     headless: true,
-    trace: "on-first-failure",
+    trace: "on-first-retry",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });
