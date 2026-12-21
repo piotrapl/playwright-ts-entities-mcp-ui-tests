@@ -1,3 +1,6 @@
+// To jest szablon testu Playwright dla wyszukiwania REGON. 
+// Można go użyć jako punkt wyjścia do tworzenia własnych testów.
+
 export function renderRegonSpecTemplate(sampleRegon: string, hints: string[] = []): string {
   const comments = hints.map((h) => `// ${h}`).join("\n");
   return `import { test, expect } from "@playwright/test";
