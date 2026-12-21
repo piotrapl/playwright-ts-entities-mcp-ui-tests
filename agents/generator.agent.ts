@@ -5,6 +5,7 @@ export interface GeneratorInput {
   snapshotHints?: string[];
 }
 
+// GENERATOR_AGENT to jest obiekt konfiguracyjny agenta Generator, który zawiera nazwę agenta, ścieżkę do specyfikacji wejściowej oraz prompt systemowy dla agenta.
 export const GENERATOR_AGENT = {
   name: "Generator",
   inputSpec: "specs/regon-search.plan.md",
@@ -15,6 +16,8 @@ export const GENERATOR_AGENT = {
   ].join(" "),
 } as const;
 
+// function renderRegonSpecTemplate
+// to jest funkcja, która generuje szablon testu Playwright dla wyszukiwania REGON na podstawie danych wejściowych. Funkcja przyjmuje obiekt GeneratorInput, który zawiera ścieżkę do specyfikacji, ścieżkę do pliku wyjściowego, przykładowy numer REGON oraz opcjonalne wskazówki z snapshotu. Funkcja zwraca ciąg znaków reprezentujący wygenerowany kod testu Playwright.
 export function renderRegonSpecTemplate(input: GeneratorInput): string {
   const hintsComment =
     input.snapshotHints && input.snapshotHints.length > 0
@@ -25,6 +28,9 @@ export function renderRegonSpecTemplate(input: GeneratorInput): string {
 
 // Wygenerowano z MCP na podstawie: ${input.specPath} -> ${input.outputTestPath}
 ${hintsComment}
+
+// To jest szablon testu Playwright dla wyszukiwania REGON.
+// Można go użyć jako punkt wyjścia do tworzenia własnych testów.
 
 test("wyszukiwanie po numerze REGON (szkic z MCP)", async ({ page }) => {
   await page.goto("/");
