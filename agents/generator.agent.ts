@@ -16,21 +16,24 @@ export const GENERATOR_AGENT = {
   ].join(" "),
 } as const;
 
-// function renderRegonSpecTemplate
-// to jest funkcja, która generuje szablon testu Playwright dla wyszukiwania REGON na podstawie danych wejściowych. Funkcja przyjmuje obiekt GeneratorInput, który zawiera ścieżkę do specyfikacji, ścieżkę do pliku wyjściowego, przykładowy numer REGON oraz opcjonalne wskazówki z snapshotu. Funkcja zwraca ciąg znaków reprezentujący wygenerowany kod testu Playwright.
+// function renderRegonSpecTemplate - to jest funkcja, która generuje szablon testu Playwright dla wyszukiwania REGON 
+// na podstawie danych wejściowych. Funkcja przyjmuje obiekt GeneratorInput, który zawiera 
+// ścieżkę do specyfikacji, ścieżkę do pliku wyjściowego, przykładowy numer REGON oraz opcjonalne wskazówki zr snapshotu. 
+// Funkcja zwraca ciąg znaków reprezentujący wygenerowany kod testu Playwright.
 export function renderRegonSpecTemplate(input: GeneratorInput): string {
   const hintsComment =
     input.snapshotHints && input.snapshotHints.length > 0
       ? input.snapshotHints.map((h) => `// MCP hint: ${h}`).join("\n")
       : "// MCP hint: brak przechwyconych elementów z bieżącego snapshotu";
 
+// Po return: szablon testu Playwright dla wyszukiwania REGON.
+// Można go użyć jako punkt wyjścia do tworzenia własnych testów.
   return `import { test, expect } from "@playwright/test";
 
 // Wygenerowano z MCP na podstawie: ${input.specPath} -> ${input.outputTestPath}
 ${hintsComment}
 
-// To jest szablon testu Playwright dla wyszukiwania REGON.
-// Można go użyć jako punkt wyjścia do tworzenia własnych testów.
+
 
 test("wyszukiwanie po numerze REGON (szkic z MCP)", async ({ page }) => {
   await page.goto("/");
