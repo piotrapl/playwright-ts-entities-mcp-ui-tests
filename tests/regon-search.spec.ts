@@ -1,3 +1,5 @@
+// To jest test Playwright dla wyszukiwania REGON. Sprawdza, czy strona wyszukiwarki REGON otwiera się poprawnie
+// i czy można wysłać zapytanie REGON.
 import { test, expect } from "@playwright/test";
 
 test.describe("REGON search", () => {
@@ -7,6 +9,11 @@ test.describe("REGON search", () => {
     await expect(page.locator("body")).toContainText(/REGON/i);
   });
 
+// page.locator('input[id*="Regon" i], input[name*="Regon" i], input[aria-label*="REGON" i]').first() 
+// - to jest selektor Playwright, który znajduje pierwszy element input na stronie, którego atrybut id,
+// name lub aria-label zawiera słowo "Regon" (ignorując wielkość liter). 
+// np. input[id*="Regon" i] 
+// - znajduje elementy input, których atrybut id zawiera słowo "Regon" (ignorując wielkość liter).
   test("submits REGON query", async ({ page }) => {
     await page.goto("/");
     const input = page.locator('input[id*="Regon" i], input[name*="Regon" i], input[aria-label*="REGON" i]').first();
