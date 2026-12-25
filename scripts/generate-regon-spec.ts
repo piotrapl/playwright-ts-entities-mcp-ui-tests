@@ -4,6 +4,8 @@
 
 // Skrypt generate-regon-spec.ts używa ww. funkcji renderRegonSpecTemplate 
 // do generowania szablonu testu Playwright dla wyszukiwania REGON na podstawie danych wejściowych.
+// import { Client } - importuje klasę Client z pakietu @modelcontextprotocol/sdk/client/index.js, 
+// ta klasa umożliwia komunikację z agentem Generator w projekcie Playwright.
 import fs from "node:fs/promises";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
