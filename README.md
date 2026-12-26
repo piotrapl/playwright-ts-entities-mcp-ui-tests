@@ -70,16 +70,6 @@ Najlepsza dla projektów portfolio i małych zespołów. Zapewnia szybki i nieza
 2. **`e2e-tests`:** Uruchamia się po zakończeniu `typecheck` (`needs: typecheck`). Instaluje Chromium (`npx playwright install --with-deps chromium`), uruchamia `npm test` i zapisuje `playwright-report/` oraz `test-results/` jako artefakty (`if: always()`).
 
 *Uwaga: `spec:generate` jest celowo wykluczone z pipeline'ów PR, aby uniknąć niestabilności po stronie zewnętrznego portalu oraz zbędnego narzutu.*
-
-### Opcja docelowa (3–4 *jobs* — zrównoważona konfiguracja zespołowa)
-
-Dodaje silniejszą izolację oraz zaplanowane sprawdzanie zewnętrznego portalu GUS BIR.
-
-1. **`static-checks`:** Uruchamia `npm run agents:check` (oraz lintowanie i formatowanie, gdy zostaną dodane).
-2. **`e2e-chromium`:** Deterministyczne `npm test` na Chromium, wyzwalane na *Pull Requestach* oraz *pushach* do gałęzi `main`.
-3. **`mcp-smoke-scheduled`:** Uruchamia `npm run spec:generate` według harmonogramu (**cron**, np. raz w tygodniu) lub ręcznie (`workflow_dispatch`). Zapisuje `.mcp-artifacts/regon-snapshot.txt` oraz `tests/generated/regon-search.draft.spec.ts` jako artefakty, aby wcześnie wykrywać zmiany w DOM bez blokowania PR-ów.
-4. **`report-publish` (opcjonalnie):** Publikuje artefakt z raportem HTML lub dodaje podsumowanie w PR-ze.
-
 ---
 
 ## Mapa drogowa rozbudowy (warianty A, B, C)
