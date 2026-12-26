@@ -58,16 +58,16 @@ npx playwright show-report
 
 ---
 
-## Integracja CI — możliwe opcje
+## Integracja CI
 
 Ponieważ statyczna kontrola typów, eksploracja przez MCP oraz deterministyczne wykonywanie testów są rozdzielone, pipeline'y w GitHub Actions można podzielić na niezależne zadania (*jobs*) w zależności od szybkości, stabilności i dojrzałości zespołu.
 
-### Opcja minimalna (2 *jobs* — zalecana baza)
+### Opcja minimalna (2 *jobs* — zalecana wersja podstawowa)
 
 Najlepsza dla projektów portfolio i małych zespołów. Zapewnia szybki i niezawodny przebieg każdego *Pull Requesta* (PR).
 
-1. **`typecheck`:** Pobiera kod, konfiguruje Node.js, uruchamia `npm ci` oraz `npm run agents:check` (szybko zgłasza błędy w kilka sekund).
-2. **`e2e-tests`:** Uruchamia się po zakończeniu `typecheck` (`needs: typecheck`). Instaluje Chromium (`npx playwright install --with-deps chromium`), uruchamia `npm test` i zapisuje `playwright-report/` oraz `test-results/` jako artefakty (`if: always()`).
+1. **`typecheck`:** kontrols typóe: Pobiera kod, konfiguruje Node.js, uruchamia `npm ci` oraz `npm run agents:check` (szybko zgłasza błędy w kilka sekund).
+2. **`e2e-tests`:** testy end-to-end: Uruchamia się po zakończeniu `typecheck` (`needs: typecheck`). Instaluje Chromium (`npx playwright install --with-deps chromium`), uruchamia `npm test` i zapisuje `playwright-report/` oraz `test-results/` jako artefakty (`if: always()`).
 
 *Uwaga: `spec:generate` jest celowo wykluczone z pipeline'ów PR, aby uniknąć niestabilności po stronie zewnętrznego portalu oraz zbędnego narzutu.*
 ---
